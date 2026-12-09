@@ -1,6 +1,6 @@
 import fetchAPI from './lib/api'
 import Header from './components/Header'
-import HomeIntro from './components/HomepageIntro'
+import HomeContent from './components/HomeContent'
 import PageFlexibleContent from './components/PageFlexibleContent'
 import Socials from './components/Socials'
 import styles from './Homepage.module.scss'
@@ -233,6 +233,11 @@ export default async function Why() {
   const featuredImage = data?.page?.featuredImage;
   const mobileFeaturedImage = data?.page?.pageOptions?.mobileFeaturedImage;
   const flexibleContent = data?.page?.flexibleContent?.flexibleContent;
+  const twoColumnBlock = flexibleContent?.find(
+    (block) => block?.fieldGroupName === 'Page_Flexiblecontent_FlexibleContent_TwoColumnsTextimage'
+  );
+  const twoColumnRows = twoColumnBlock?.rows;
+  const otherBlocks = flexibleContent?.filter((block) => block !== twoColumnBlock);
   const bookDemoUrl = dataOptions?.acfOptionsThemeSettings?.themeSettings?.bookDemoUrl;
   const discountBarCopy = dataOptions?.acfOptionsThemeSettings?.themeSettings?.discountBarCopy;
   const faqs = dataOptions?.acfOptionsThemeSettings?.themeSettings?.faqs;
@@ -247,18 +252,16 @@ export default async function Why() {
         discountBarCopy={discountBarCopy}
       />
       
-      <HomeIntro 
-        backgroundColor={backgroundColor} 
-        color={color} 
-        content={content} 
-        title={title} 
-        featuredImage={featuredImage}
-        mobileFeaturedImage={mobileFeaturedImage}
-        hasDrop={true}
+      <HomeContent
+        backgroundColor={backgroundColor}
+        title={title}
+        heroImage={featuredImage?.node}
+        heroMobileImage={mobileFeaturedImage}
+        rows={twoColumnRows}
       />
 
       <PageFlexibleContent 
-        data={flexibleContent}
+        data={otherBlocks}
         faq={faqs}
         bookDemoUrl={bookDemoUrl}
       />

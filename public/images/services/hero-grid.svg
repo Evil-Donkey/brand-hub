@@ -1,0 +1,34 @@
+<svg width="1304" height="716" viewBox="0 0 1304 716" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Our services">
+<g id="intro">
+<g id="background">
+<mask id="mask0_2703_2" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1304" height="716">
+<rect id="Rectangle 1317" x="0.5" y="0.5" width="1303" height="715" fill="url(#paint0_radial_2703_2)" stroke="#675F12"/>
+</mask>
+<g mask="url(#mask0_2703_2)">
+<path id="Vector" d="M158.03 42.6025H1170.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_2" d="M158.03 152.284H1170.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_3" d="M158.03 261.966H1170.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_4" d="M158.03 371.648H1170.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_5" d="M158.03 481.352H1170.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_6" d="M158.03 591.034H1170.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_7" d="M158.03 700.716H1170.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_8" d="M1048.4 -79.9697V932.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_9" d="M938.716 -79.9697V932.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_10" d="M829.033 -79.9697V932.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_11" d="M719.352 -79.9697V932.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_12" d="M609.648 -79.9697V932.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_13" d="M499.966 -79.9697V932.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_14" d="M390.284 -79.9697V932.97" stroke-miterlimit="10" stroke="#675F12"/>
+<path id="Vector_15" d="M280.602 -79.9697V932.97" stroke-miterlimit="10" stroke="#675F12"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_2703_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(652 358) rotate(90) scale(358 652)">
+<stop stop-color="#D9D9D9"/>
+<stop offset="1" stop-color="#737373" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

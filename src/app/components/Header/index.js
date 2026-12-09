@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Logo from '../Logo'
 import LogoServices from '../LogoServices'
@@ -11,8 +11,8 @@ import ThemeColor from '../../lib/ThemeColor'
 const Header = ({ backgroundColor, bookDemoUrl, color, discountBarCopy, fullMenu, hideSignUp, themeColour, codeHub, designHub }) => {
 
     const [isScrollingUp, setIsScrollingUp] = useState(true);
-    const [lastScrollTop, setLastScrollTop] = useState(0);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const lastScrollTop = useRef(0);
 
     const thColour = ThemeColor({ themeColour });
 
@@ -20,28 +20,31 @@ const Header = ({ backgroundColor, bookDemoUrl, color, discountBarCopy, fullMenu
         const handleScroll = () => {
             const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
             const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-            
+
             if (currentScrollTop >= maxScroll) {
                 setIsScrollingUp(true);
-            } else if (currentScrollTop > lastScrollTop && currentScrollTop > 100) {
+            } else if (currentScrollTop > lastScrollTop.current && currentScrollTop > 100) {
                 setIsScrollingUp(false);
             } else {
                 setIsScrollingUp(true);
             }
-            setLastScrollTop(currentScrollTop <= 0 ? 0 : currentScrollTop);
+            lastScrollTop.current = currentScrollTop <= 0 ? 0 : currentScrollTop;
         };
 
         if (!isMobileMenuOpen) {
-            window.addEventListener('scroll', handleScroll);
+            window.addEventListener('scroll', handleScroll, { passive: true });
         }
         return () => {
             window.removeEventListener('scroll', handleScroll);
         };
-    }, [lastScrollTop, isMobileMenuOpen]);
+    }, [isMobileMenuOpen]);
+
+    // Without a discount bar the old -40px tuck left most of the header visible.
+    const hideClass = discountBarCopy ? styles.headerHidden : styles.headerHiddenFull;
 
     return (
         <div
-            className={`${styles.headerContainerWrapper} ${fullMenu ? styles.fixedHeader : ''} ${isScrollingUp ? '' : styles.headerHidden}`}
+            className={`${styles.headerContainerWrapper} ${fullMenu ? styles.fixedHeader : ''} ${isScrollingUp ? '' : hideClass}`}
             style={{ backgroundColor: backgroundColor, color: color }}
         >
             {discountBarCopy &&
@@ -49,7 +52,7 @@ const Header = ({ backgroundColor, bookDemoUrl, color, discountBarCopy, fullMenu
                     <div className='container'>
                         <div className='row justify-content-center'>
                             <div className='col-auto'>
-                                <Link href="/pricing">
+                                <Link href="/our-services">
                                     <p dangerouslySetInnerHTML={{ __html: discountBarCopy }} />
                                 </Link>
                             </div>
@@ -67,9 +70,9 @@ const Header = ({ backgroundColor, bookDemoUrl, color, discountBarCopy, fullMenu
                     </div>
                     {fullMenu &&
                         <div className='col-10 col-md-auto align-self-end d-flex flex-wrap align-items-center justify-content-end gap-2 position-relative'>
-                            <Navigation 
-                                color={color} 
-                                bookDemoUrl={bookDemoUrl} 
+                            <Navigation
+                                color={color}
+                                bookDemoUrl={bookDemoUrl}
                                 isMobileMenuOpen={isMobileMenuOpen}
                                 setIsMobileMenuOpen={setIsMobileMenuOpen}
                             />
