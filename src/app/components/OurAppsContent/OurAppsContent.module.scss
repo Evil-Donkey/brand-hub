@@ -1,0 +1,223 @@
+// Our Apps — built from the Figma frame (1440px canvas).
+//
+// Desktop (>= 1200px): every element is placed with the exact x / y / width from
+// the design, multiplied by --u (= 1px at 1440px wide, scaling with the viewport).
+// Below that the same markup falls back to a simple stacked layout.
+
+$ink: #231f20;
+$yellow: #e8c219;
+$desktop: 1200px;
+
+.page {
+  background-color: $ink;
+  color: #fff;
+}
+
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+// ---- Stacked (mobile / tablet) ---------------------------------------------
+.canvas {
+  display: flex;
+  flex-direction: column;
+  padding: 7rem 1.5rem 3rem;
+  gap: 1.25rem;
+}
+
+.deco {
+  display: none;
+}
+
+.title {
+  font-family: var(--anton), sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 11vw, 5rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+  order: 1;
+}
+
+.eyebrow {
+  font-family: var(--permanent-marker), cursive;
+  font-size: clamp(1.5rem, 6vw, 2.5rem);
+  line-height: 1.2;
+  color: $yellow;
+  text-align: center;
+  margin: 0;
+  order: 2;
+}
+
+.intro {
+  font-family: var(--open-sans), sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin: 0 0 2rem;
+  order: 3;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  order: 4;
+}
+
+.logos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: #fff;
+  min-height: 15rem;
+  padding: 2rem;
+}
+
+.panel {
+  display: none;
+}
+
+.logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.appTitle {
+  font-family: var(--anton), sans-serif;
+  font-weight: 400;
+  font-size: 1.875rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+}
+
+.appCopy {
+  font-family: var(--open-sans), sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: #fff;
+  margin: 0;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .75rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  background: #fff;
+  color: $ink;
+  font-family: var(--anton), sans-serif;
+  font-size: 1.1rem;
+  line-height: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: .275rem 1.1rem;
+  border-radius: 1.1rem;
+  text-decoration: none;
+  border: 2px solid #fff;
+  transition: all .15s ease;
+
+  &:hover {
+    color: $ink;
+    box-shadow: 0 0.3em 0 0 var(--colour-grey-06);
+  }
+
+  img {
+    display: block;
+  }
+}
+
+// ---- Desktop: pixel placement ------------------------------------------------
+@media (min-width: $desktop) {
+  .canvas {
+    --u: calc(100cqw / 1440);
+    display: block;
+    position: relative;
+    padding: 0;
+    height: calc(var(--h) * var(--u));
+  }
+
+  .card,
+  .logos,
+  .buttons {
+    display: contents;
+  }
+
+  .deco,
+  .panel {
+    display: block;
+  }
+
+  .at {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    margin: 0;
+  }
+
+  .wide {
+    width: calc(var(--w) * var(--u));
+  }
+
+  img.at {
+    max-width: none;
+    height: auto;
+  }
+
+  .panel {
+    height: calc(var(--ph) * var(--u));
+    background: #fff;
+  }
+
+  .title {
+    font-size: calc(80 * var(--u));
+    line-height: calc(89 * var(--u));
+  }
+
+  .eyebrow {
+    font-size: calc(40 * var(--u));
+    line-height: calc(48 * var(--u));
+  }
+
+  .intro {
+    font-size: calc(20 * var(--u));
+    line-height: calc(30 * var(--u));
+  }
+
+  .appTitle {
+    font-size: calc(30 * var(--u));
+    line-height: calc(25 * var(--u));
+  }
+
+  .appCopy {
+    font-size: calc(18 * var(--u));
+    line-height: calc(28 * var(--u));
+  }
+
+  .button {
+    gap: calc(8.844 * var(--u));
+    padding: calc(4.422 * var(--u)) calc(17.687 * var(--u));
+    border-radius: calc(17.687 * var(--u));
+    font-size: calc(17.687 * var(--u));
+
+    img {
+      width: calc(var(--iw) * var(--u));
+      height: calc(var(--ih) * var(--u));
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<svg width="890" height="452" viewBox="0 0 890 452" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Our apps">
+<g id="header">
+<g id="Group 133">
+<g id="background">
+<mask id="mask0_2703_2" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="890" height="452">
+<rect id="Rectangle 1317" x="0.5" y="0.5" width="888.501" height="451" fill="url(#paint0_radial_2703_2)" stroke="black"/>
+</mask>
+<g mask="url(#mask0_2703_2)">
+<path id="Vector" d="M-39.9697 57.9663H972.97" stroke-miterlimit="10" stroke="#6D6121"/>
+<path id="Vector_2" d="M-39.9697 167.648H972.97" stroke-miterlimit="10" stroke="#6D6121"/>
+<path id="Vector_3" d="M-39.9697 277.352H972.97" stroke-miterlimit="10" stroke="#6D6121"/>
+<path id="Vector_4" d="M-39.9697 387.034H972.97" stroke-miterlimit="10" stroke="#6D6121"/>
+<path id="Vector_5" d="M850.398 -283.97V728.97" stroke-miterlimit="10" stroke="#6D6121"/>
+<path id="Vector_6" d="M740.716 -283.97V728.97" stroke-miterlimit="10" stroke="#6D6121"/>
+<path id="Vector_7" d="M631.033 -283.97V728.97" stroke-miterlimit="10" stroke="#6D6121"/>
+<path id="Vector_8" d="M521.352 -283.97V728.97" stroke-miterlimit="10" stroke="#6D6121"/>
+<path id="Vector_9" d="M411.648 -283.97V728.97" stroke-miterlimit="10" stroke="#6D6121"/>
+<path id="Vector_10" d="M301.966 -283.97V728.97" stroke-miterlimit="10" stroke="#6D6121"/>
+<path id="Vector_11" d="M192.284 -283.97V728.97" stroke-miterlimit="10" stroke="#6D6121"/>
+<path id="Vector_12" d="M82.6023 -283.97V728.97" stroke-miterlimit="10" stroke="#6D6121"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_2703_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(444.75 226) rotate(90) scale(226 444.75)">
+<stop stop-color="#D9D9D9"/>
+<stop offset="0.822115" stop-color="#737373" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

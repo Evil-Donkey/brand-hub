@@ -1,0 +1,166 @@
+// Home — built from the Figma frame (1440px canvas).
+//
+// Desktop (>= 1200px): every element is placed with the x / y / width from the
+// design, multiplied by --u (= 1px at 1440px wide, scaling with the viewport).
+// Below that the same markup falls back to a simple stacked layout.
+
+$desktop: 1200px;
+
+.page {
+  position: relative;
+}
+
+.band {
+  position: relative;
+}
+
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+// ---- Stacked (mobile / tablet) ---------------------------------------------
+.canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4rem 1.5rem 5rem;
+  gap: 1.5rem;
+}
+
+.art {
+  display: none;
+}
+
+.heroMobile {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.heroDesktopOnly {
+  display: none;
+}
+
+.title {
+  font-family: var(--anton), sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 11vw, 5rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  margin: 0;
+  order: 1;
+}
+
+.body {
+  font-family: var(--open-sans), sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  order: 2;
+
+  p {
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0 0 1.5rem;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  order: 3;
+}
+
+.illustration {
+  order: 4;
+  align-self: center;
+  max-width: 100%;
+  height: auto;
+}
+
+// ---- Desktop: pixel placement ------------------------------------------------
+@media (min-width: $desktop) {
+  .canvas {
+    --u: calc(100cqw / 1440);
+    display: block;
+    position: relative;
+    padding: 0;
+    height: calc(var(--h) * var(--u));
+  }
+
+  // Clips grid bleed without cutting off the Drop that hangs below each band
+  .art {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .heroMobile {
+    display: none;
+  }
+
+  .heroImage,
+  .heroDesktopOnly {
+    display: block;
+  }
+
+  .at {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    margin: 0;
+  }
+
+  .wide {
+    width: calc(var(--w) * var(--u));
+  }
+
+  img.at {
+    max-width: none;
+    height: auto;
+  }
+
+  .title {
+    width: calc(var(--tw) * var(--u));
+    font-size: calc(80 * var(--u));
+    line-height: calc(89 * var(--u));
+  }
+
+  .body {
+    width: calc(var(--bw) * var(--u));
+    font-size: calc(20 * var(--u));
+    line-height: calc(30 * var(--u));
+
+    p {
+      margin: 0 0 calc(30 * var(--u));
+    }
+  }
+
+  .buttons {
+    flex-wrap: nowrap;
+    gap: calc(14 * var(--u));
+  }
+
+  .cta {
+    margin: 0;
+    white-space: nowrap;
+    padding: calc(4.422 * var(--u)) calc(17.687 * var(--u));
+    border-radius: calc(17.687 * var(--u));
+    font-size: calc(17.687 * var(--u));
+    line-height: normal;
+  }
+}
