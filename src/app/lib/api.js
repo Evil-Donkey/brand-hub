@@ -24,7 +24,17 @@ export default async function fetchAPI(query, { variables } = {}) {
         next: { revalidate: 10 }
     })
 
-    const json = await res.json()
+    const text = await res.text()
+    let json
+    try {
+        json = JSON.parse(text)
+    } catch {
+        throw new Error(
+            `WordPress GraphQL did not return JSON (HTTP ${res.status}) from ${API_URL}. ` +
+            `Check the URL ends in /graphql and the host isn't blocking requests. ` +
+            `Response started with: ${text.slice(0, 120).replace(/\s+/g, ' ')}`
+        )
+    }
 
     // const json = await JSON.parse(res)
     if (json.errors) {

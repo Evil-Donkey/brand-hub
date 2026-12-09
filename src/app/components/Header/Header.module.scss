@@ -174,3 +174,8 @@
         transform: translateX(0);
     }
 }
+
+// Used when there is no discount bar — tuck the whole header away.
+.headerHiddenFull {
+    transform: translateY(-100%);
+}

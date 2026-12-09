@@ -1,0 +1,189 @@
+// Our Services — built from the Figma frame (1440px canvas).
+//
+// Desktop (>= 1200px): every element is placed with the exact x / y / width from
+// the design, multiplied by --u (= 1px at 1440px wide, scaling with the viewport).
+// Below that the same markup falls back to a simple stacked layout.
+
+$ink: #231f20;
+$teal: #4bbcc9;
+$desktop: 1200px;
+
+.page {
+  background-color: $ink;
+}
+
+.band {
+  &.dark {
+    background-color: $ink;
+    color: #fff;
+  }
+  &.light {
+    background-color: #fff;
+    color: $ink;
+  }
+}
+
+.inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+// ---- Stacked (mobile / tablet) ---------------------------------------------
+.canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4rem 1.5rem;
+  gap: 1.5rem;
+}
+
+.deco {
+  display: none;
+
+  &.keep {
+    display: block;
+    order: 4;
+    align-self: center;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.heroTitle,
+.title {
+  font-family: var(--anton), sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 11vw, 5rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0;
+  order: 1;
+}
+
+.heroTitle {
+  text-align: center;
+  align-self: stretch;
+  padding-top: 5rem;
+}
+
+.heroCopy {
+  font-family: var(--open-sans), sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-align: center;
+  align-self: stretch;
+  margin: 0;
+  order: 2;
+}
+
+.body {
+  font-family: var(--open-sans), sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  order: 2;
+}
+
+.lead {
+  font-weight: 700;
+  margin: 0 0 1.5rem;
+}
+
+.copy {
+  margin: 0;
+}
+
+.button {
+  display: inline-block;
+  background: $teal;
+  color: $ink;
+  font-family: var(--anton), sans-serif;
+  font-size: 1.1rem;
+  line-height: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: .275rem 1.1rem;
+  border-radius: 1.1rem;
+  text-decoration: none;
+  border: 2px solid $teal;
+  transition: all .15s ease;
+  order: 3;
+
+  &:hover {
+    color: $ink;
+    box-shadow: 0 0.3em 0 0 var(--colour-grey-06);
+  }
+}
+
+.heroTitle ~ .button {
+  align-self: center;
+}
+
+// ---- Desktop: pixel placement ------------------------------------------------
+@media (min-width: $desktop) {
+  .canvas {
+    --u: calc(100cqw / 1440);
+    display: block;
+    position: relative;
+    padding: 0;
+    height: calc(var(--h) * var(--u));
+    overflow: hidden;
+  }
+
+  .deco {
+    display: block;
+  }
+
+  .at {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    margin: 0;
+  }
+
+  .wide {
+    width: calc(var(--w) * var(--u));
+  }
+
+  img.at {
+    max-width: none;
+    height: auto;
+  }
+
+  .heroTitle,
+  .title {
+    font-size: calc(80 * var(--u));
+    line-height: calc(89 * var(--u));
+    padding: 0;
+  }
+
+  .heroTitle {
+    text-align: center;
+    color: #fff;
+  }
+
+  .title {
+    text-align: center;
+  }
+
+  .heroCopy {
+    font-size: calc(20 * var(--u));
+    line-height: calc(30 * var(--u));
+    color: #fff;
+  }
+
+  .body {
+    font-size: calc(20 * var(--u));
+    line-height: calc(30 * var(--u));
+  }
+
+  .lead {
+    margin: 0 0 calc(30 * var(--u));
+  }
+
+  .button {
+    padding: calc(4.422 * var(--u)) calc(17.687 * var(--u));
+    border-radius: calc(17.687 * var(--u));
+    font-size: calc(17.687 * var(--u));
+  }
+}

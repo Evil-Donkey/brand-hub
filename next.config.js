@@ -15,6 +15,45 @@ const nextConfig = {
             },
         ],
     },
+    async redirects() {
+        return [
+            {
+                source: '/our-work',
+                destination: '/our-apps',
+                permanent: true,
+            },
+            {
+                source: '/pricing',
+                destination: '/our-services',
+                permanent: true,
+            },
+            {
+                source: '/design-hub',
+                destination: '/our-services',
+                permanent: true,
+            },
+            {
+                source: '/code-hub',
+                destination: '/our-services',
+                permanent: true,
+            },
+            {
+                source: '/website-management',
+                destination: '/our-services',
+                permanent: true,
+            },
+            {
+                source: '/design-agency-alternative',
+                destination: '/our-services',
+                permanent: true,
+            },
+            {
+                source: '/design-subscription-alternative',
+                destination: '/our-services',
+                permanent: true,
+            },
+        ]
+    },
 }
 
 module.exports = nextConfig
